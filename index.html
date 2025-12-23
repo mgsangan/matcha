@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Message</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff8e7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+      animation: float 4s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      color: #ff6b81;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: #ff6b81;
+      font-weight: bold;
+    }
+
+    .heart {
+      color: #ff6b81;
+      font-size: 22px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #888;
+    }
+
+    /* Floating hearts background */
+    .floating-heart {
+      position: absolute;
+      bottom: -20px;
+      width: 20px;
+      height: 20px;
+      background: #ff6b81;
+      transform: rotate(45deg);
+      animation: rise 10s linear infinite;
+      opacity: 0.3;
+    }
+
+    .floating-heart::before,
+    .floating-heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff6b81;
+      border-radius: 50%;
+    }
+
+    .floating-heart::before { top: -10px; left: 0; }
+    .floating-heart::after { left: -10px; top: 0; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+      20% { opacity: 0.4; }
+      80% { opacity: 0.4; }
+      100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background music -->
+  <audio autoplay loop>
+    <source src="sorry.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Floating hearts -->
+  <div class="floating-heart" style="left:10%; animation-duration:12s;"></div>
+  <div class="floating-heart" style="left:30%; animation-duration:15s;"></div>
+  <div class="floating-heart" style="left:50%; animation-duration:10s;"></div>
+  <div class="floating-heart" style="left:70%; animation-duration:14s;"></div>
+  <div class="floating-heart" style="left:85%; animation-duration:13s;"></div>
+
+  <div class="card">
+    <h1>💌 Para sa Aking Matcha 💌</h1>
+    <p>
+      <span class="highlight">Sana</span> hindi ka magalit sa’kin, Matcha.  
+      Gusto ko lang ipaalam na wala talaga akong kinalaman sa kanila, sa mga pinag‑gagawa nila.  
+      Ang mahalaga sa akin ay ang <span class="highlight">tiwala</span> at <span class="highlight">kapayapaan</span> natin.  
+      Kung may mga bagay na nakasakit o nakalito, handa akong makinig at magpaliwanag nang tapat.  
+    </p>
+    <p class="heart">❤️</p>
+    <div class="footer">Isang tapat na mensahe mula sa puso ✨</div>
+  </div>
+</body>
+</html>
